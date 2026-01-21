@@ -1,59 +1,53 @@
 from product_data import products
-# TODO: Step 1 - Print out the products to see the data that you are working with.
 
+# Step 3: Print first few products
+print("Sample products:", products[:3])
 
+# Step 4: Collect customer preferences
+customer_preferences = []
 
-# TODO: Step 2 - Create a list called customer_preferences and store the user preference in this list.
+while True:
+    pref = input("Input a preference: ")
+    customer_preferences.append(pref.lower().strip())
 
+    cont = input("Do you want to add another preference? (Y/N): ").upper()
+    if cont == "N":
+        break
 
-response = ""
-while response != "N":
-    print("Input a preference:")
-    preference = input()
-    # Add the customer preference to the list
+# Step 6: Convert preferences to a set
+customer_preferences = set(customer_preferences)
 
-    response = input("Do you want to add another preference? (Y/N): ").upper()
-  
+# Step 7: Convert product tags to sets
+products_with_sets = []
+for product in products:
+    products_with_sets.append({
+        "name": product["name"],
+        "tags": set(product["tags"])
+    })
 
-# TODO: Step 3 - Convert customer_preferences list to set to eliminate duplicates.
+# Step 8: Count matching tags
+def count_matches(product_tags, preferences):
+    return len(product_tags.intersection(preferences))
 
+# Step 9: Recommendation function
+def recommend_products(products, preferences):
+    recommendations = []
 
+    for product in products:
+        matches = count_matches(product["tags"], preferences)
+        if matches > 0:
+            recommendations.append((product["name"], matches))
 
-# TODO: Step 4 - Convert the product tags to sets in order to allow for faster comparisons.
-converted_products = []
+    # Sort by highest match count
+    recommendations.sort(key=lambda x: x[1], reverse=True)
+    return recommendations
 
+# Step 10: Print results
+results = recommend_products(products_with_sets, customer_preferences)
 
-
-
-# TODO: Step 5 - Write a function to calculate the number of matching tags
-def count_matches(product_tags, customer_tags):
-    '''
-    Args:
-        product_tags (set): A set of tags associated with a product.
-        customer_tags (set): A set of tags associated with the customer.
-    Returns:
-        int: The number of matching tags between the product and customer.
-    '''
-    pass
-
-
-
-
-# TODO: Step 6 - Write a function that loops over all products and returns a sorted list of matches
-def recommend_products(products, customer_tags):
-    '''
-    Args:
-        products (list): A list of product dictionaries.
-        customer_tags (set): A set of tags associated with the customer.
-    Returns:
-        list: A list of products containing product names and their match counts.
-    '''
-    pass
-
-
-
-# TODO: Step 7 - Call your function and print the results
-
+print("\nRecommended Products:")
+for name, score in results:
+    print(f"- {name} ({score} match(es))")
 
 
 
